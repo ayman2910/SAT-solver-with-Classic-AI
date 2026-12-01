@@ -1,0 +1,105 @@
+{
+  "dataset": {
+    "name": "SATLIB uf20-91",
+    "num_instances": 1000,
+    "num_variables": 20,
+    "num_clauses": 91,
+    "runs_per_instance": 5,
+    "total_runs_per_algorithm": 5000
+  },
+  "reproducibility": {
+    "base_seeds": [
+      42,
+      137,
+      256,
+      512,
+      1024
+    ],
+    "seed_formula": "base_seeds[run - 1] * 10000 + instance_index",
+    "paired_initial_assignments": true
+  },
+  "configurations": {
+    "steepest_ascent_hill_climbing": {
+      "max_iterations": 500,
+      "random_restarts": false
+    },
+    "simulated_annealing": {
+      "schedule": "geometric",
+      "initial_temp": 1.0,
+      "cooling_rate": 0.9997,
+      "min_temp": 0.05,
+      "max_iterations": 10000
+    }
+  },
+  "all_solutions_verified": true,
+  "algorithms": {
+    "steepest_ascent_hill_climbing": {
+      "total_runs": 5000,
+      "solved_runs": 436,
+      "verified_solutions": 436,
+      "success_rate_pct": 8.72,
+      "unique_instances_solved": 341,
+      "unique_instances_total": 1000,
+      "unique_instances_solved_pct": 34.1,
+      "solved_runtime_ms": {
+        "count": 436,
+        "mean": 0.0346041307998223,
+        "std_dev": 0.010759082723147755,
+        "median": 0.033800024539232254,
+        "min": 0.011599855497479439,
+        "max": 0.15259999781847,
+        "q25": 0.029499875381588936,
+        "q75": 0.038400059565901756
+      },
+      "avg_satisfied_clauses_all_runs": 88.6934,
+      "avg_satisfied_clauses_failed_runs": 88.47304995617878,
+      "avg_iterations_solved_runs": 5.83256880733945,
+      "avg_iterations_all_runs": 4.5626,
+      "total_wall_clock_s": 0.23108129994943738
+    },
+    "simulated_annealing": {
+      "total_runs": 5000,
+      "solved_runs": 4921,
+      "verified_solutions": 4921,
+      "success_rate_pct": 98.42,
+      "unique_instances_solved": 1000,
+      "unique_instances_total": 1000,
+      "unique_instances_solved_pct": 100.0,
+      "solved_runtime_ms": {
+        "count": 4921,
+        "mean": 0.5598025806865159,
+        "std_dev": 0.5113647055630257,
+        "median": 0.4078999627381563,
+        "min": 0.012399861589074135,
+        "max": 5.184900015592575,
+        "q25": 0.18984999042004347,
+        "q75": 0.7628499297425151
+      },
+      "avg_satisfied_clauses_all_runs": 90.9826,
+      "avg_satisfied_clauses_failed_runs": 89.89873417721519,
+      "avg_iterations_solved_runs": 879.5828083722821,
+      "avg_iterations_all_runs": 1023.4484,
+      "total_wall_clock_s": 3.4890250000171363
+    }
+  },
+  "convergence_sample": {
+    "instance": "uf20-0463.cnf",
+    "instance_index": 463,
+    "run": 2,
+    "seed": 1370463,
+    "initial_satisfied": 82,
+    "hc_final_satisfied": 88,
+    "hc_iterations": 3,
+    "sa_final_satisfied": 91,
+    "sa_iterations": 1000
+  },
+  "artifacts": {
+    "summary_json": "results\\summary.json",
+    "raw_runs_csv": "results\\raw_runs.csv",
+    "charts": [
+      "results\\success_rate_comparison.png",
+      "results\\solved_runtime_comparison.png",
+      "results\\convergence_curve.png"
+    ]
+  }
+}
